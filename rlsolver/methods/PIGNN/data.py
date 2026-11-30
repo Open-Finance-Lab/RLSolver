@@ -17,10 +17,11 @@ class DRegDataset(Dataset):
 
     def generate_data(self):
         data_list = []
+        rng = nx.utils.create_py_random_state(self.seed)
 
         for _ in tqdm(range(self.num_graphs), desc=f'generating {self.num_graphs} random d-reg graphs...'):
             # Generate a random d-regular graph and append it to the data list
-            g = nx.random_regular_graph(d=self.d, n=self.num_nodes, seed=self.seed)
+            g = nx.random_regular_graph(d=self.d, n=self.num_nodes, seed=rng)
             pyg = from_networkx(g)
             pyg.x = torch.randn(self.num_nodes, self.in_dim) # Not sure about this, might not be the best idea as init...
             data_list.append(pyg)
